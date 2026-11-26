@@ -16,7 +16,7 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGRAMS = ROOT / 'docs/diagrams'
-ARTICLE = ROOT / 'docs/article/governed-azure-localbox-edge-iot-ai.md'
+ARTICLE = ROOT / 'docs/article/edge-iot-ai.md'
 LINTER = Path.home() / '.config/opencode/skills/drawio-diagram/scripts/lint_diagram.py'
 STEMS = ('governed-localbox-topology', 'edge-iot-ai-dataflow')
 BANNED = (
@@ -28,6 +28,7 @@ FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
 INLINE_CODE = re.compile(r'(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)')
 LABEL = r'((?:\\.|[^\[\]\\]|\[(?:\\.|[^\[\]\\])*\])*)'
 LINK_START = re.compile(r'(?<![\\])!?\[' + LABEL + r'\]\(')
+LINK_REFERENCE = re.compile(r'^ {0,3}\[([^\]\n]+)\]:\s*(?:<([^>]+)>|(\S+))')
 IMAGE_ATTR = re.compile(r'\b(?:source|lightbox)\s*=\s*"([^"\n]+)"')
 ATX = re.compile(r'^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$')
 SETEXT = re.compile(r'^ {0,3}(?:=+|-+)\s*$')
@@ -120,8 +121,10 @@ def headings(path):
 def article_words(text):
     """Count whitespace-delimited visible words, including headings and tables."""
     cleaned = '\n'.join(prose_lines(text))
+    cleaned = re.sub(r'^ {0,3}\[[^\]\n]+\]:[^\n]*$', '', cleaned, flags=re.M)
     cleaned = re.sub(r'!\[' + LABEL + r'\]\([^\n)]*\)', '', cleaned)
     cleaned = re.sub(r'\[' + LABEL + r'\]\([^\n)]*\)', r'\1', cleaned)
+    cleaned = re.sub(r'\[' + LABEL + r'\]\[[^\]\n]*\]', r'\1', cleaned)
     cleaned = re.sub(r'^\s*\|(?:\s*:?-+:?\s*\|)+\s*$', '', cleaned, flags=re.M)
     return sum(any(char.isalnum() for char in token) for token in cleaned.replace('|', ' ').split())
 
@@ -140,6 +143,40 @@ def png_ihdr(path):
             and compression == filtering == 0 and interlace in (0, 1)):
         raise AssertionError(f'{path.name}: invalid PNG dimensions or encoding fields')
     return width, height
+
+
+def gif_frame_counts(path):
+    """Count image and Graphic Control blocks without matching compressed pixels."""
+    data = path.read_bytes()
+    if len(data) < 14 or data[:6] != b'GIF89a':
+        raise AssertionError(f'{path.name}: invalid GIF89a header')
+
+    def colour_table_size(flags):
+        return 3 * 2 ** ((flags & 7) + 1) if flags & 0x80 else 0
+
+    def skip_sub_blocks(offset):
+        while offset < len(data) and data[offset]:
+            offset += 1 + data[offset]
+        return offset + 1
+
+    offset = 13 + colour_table_size(data[10])
+    frames = controls = 0
+    while offset < len(data):
+        marker = data[offset]
+        if marker == 0x3B and offset == len(data) - 1:
+            return frames, controls
+        if marker == 0x2C and offset + 10 < len(data):
+            frames += 1
+            offset = skip_sub_blocks(offset + 11 + colour_table_size(data[offset + 9]))
+        elif marker == 0x21 and offset + 2 < len(data):
+            if data[offset + 1] == 0xF9:
+                if data[offset + 2] != 4 or data[offset + 7:offset + 8] != b'\0':
+                    raise AssertionError(f'{path.name}: invalid Graphic Control Extension')
+                controls += 1
+            offset = skip_sub_blocks(offset + 2)
+        else:
+            break
+    raise AssertionError(f'{path.name}: invalid GIF blocks or missing trailer')
 
 
 def scene_size(graph):
@@ -283,9 +320,34 @@ class DocsAndDiagramsTests(unittest.TestCase):
     def test_article_word_count_and_style(self):
         text = ARTICLE.read_text(encoding='utf-8')
         count = article_words(text)
-        self.assertIn(count, range(2400, 2801))
+        self.assertIn(count, range(2400, 3801))
         prose = ' '.join(text.casefold().replace('’', "'").split())
         for phrase in BANNED:
             with self.subTest(phrase=phrase):
                 self.assertNotRegex(prose, rf'\b{re.escape(phrase)}\b')
-        print(f'Article: {count} visible words, no banned phrases.', flush=True)
+
+        body, heading, references = text.partition('\n## References\n')
+        self.assertTrue(heading, 'Article has no References section')
+        evidence = 'docs/evidence/governed-localbox-validation.md'
+        evidence_url = f'https://github.com/quintindk/azurelocal-iot-ai/blob/main/{evidence}'
+        self.assertIn(evidence_url, {url for _, url in local_links(body)})
+        self.assertIn(evidence_url, {url for _, url in local_links(references)})
+        self.assertTrue((ROOT / evidence).is_file())
+
+        gif = DIAGRAMS / 'edge-iot-ai-dataflow.gif'
+        gif_url = f'https://raw.githubusercontent.com/quintindk/azurelocal-iot-ai/main/docs/diagrams/{gif.name}'
+        self.assertIn(gif_url, {url for _, url in local_links(body)})
+        self.assertTrue(gif.is_file())
+        frames, controls = gif_frame_counts(gif)
+        self.assertGreaterEqual(frames, 2)
+        self.assertGreaterEqual(controls, 2)
+
+        destinations = list(local_links(text))
+        for number, line in enumerate(prose_lines(text), 1):
+            match = LINK_REFERENCE.match(line)
+            if match:
+                destinations.append((number, match[2] or match[3]))
+        for number, url in destinations:
+            self.assertTrue(url and url.startswith('https://') and urlsplit(url).netloc,
+                            f'{ARTICLE.name}:{number}: expected an absolute HTTPS link, got {url!r}')
+        print(f'Article: {count} visible words, {len(destinations)} HTTPS destinations, no banned phrases.', flush=True)

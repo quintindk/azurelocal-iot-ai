@@ -23,7 +23,8 @@ Raw OT telemetry, prompts and inference payloads remain local in the reference d
 | [`infra/localbox`](infra/localbox/) | Brownfield outer host, separate registration target, private vault and storage prerequisites, scoped Arc roles. |
 | [`infra/edge-ai-iot`](infra/edge-ai-iot/) | AKS Arc, Foundry extensions and roles, private IoT Hub, scoped Azure Monitor ingestion. |
 | [`scripts/`](scripts/) | Read-only spoke hand-off, HCI and SMB health checks, explicit MOC repair and offline validation. |
-| [`docs/`](docs/) | Architecture, deployment runbook, sizing and fidelity, diagrams and the [standalone architecture article](docs/article/governed-azure-localbox-edge-iot-ai.md). |
+| [`docs/`](docs/) | Architecture, deployment runbook, sizing and fidelity, diagrams and the [edge IoT and AI article](docs/article/edge-iot-ai.md). |
+| [`docs/evidence/governed-localbox-validation.md`](docs/evidence/governed-localbox-validation.md) | Recorded nested-lab results, deployed versions and untested criteria. |
 | [`tests/`](tests/) | Compilation, ARM contracts, sanitisation, documentation and diagram checks, and offline script behaviour with mocked dependencies. |
 
 ## Deployment and validation
@@ -41,13 +42,15 @@ bash scripts/validate.sh
 
 Run with the Bicep version in [`.bicep-version`](.bicep-version), Bash, Python 3 and the pinned Azure Verified Modules already in the local Bicep cache. Set `BICEP_BIN` to select a different installed executable. Use `bicep restore` on a connected build machine to prime that cache before an offline run. Install `pwsh` to run the mocked PowerShell checks for SMB inspection and MOC repair. Without it those checks are skipped explicitly. The validation command does not restore modules, use Azure credentials or deploy resources.
 
+The [recorded lab validation run](docs/evidence/governed-localbox-validation.md) was separate from those offline checks: **8 Pass / 0 Failed / 2 Not run** across `LAB-01`–`LAB-10`. `LAB-01` verified allowed and denied web egress from a nested guest. The separate private firewall-log query returned HTTP `403`, so the logs were not verified. `LAB-05` verified a synthetic cold-store prompt over internal HTTPS after a connected cold-cache fill using a direct private ACR mirror, not Connected Registry. `LAB-10` verified workload teardown, explicit disk cleanup and continued access to shared services.
+
 ## Known limitations
 
 - **Manual nested bootstrap:** The default wrapper deploys the outer host only. An operator must stage approved ISO and bootstrap artefacts, provision the nested nodes and register Azure Local and Arc. The optional extension is a hook for an independently reviewed host-local command, not a bundled installer.
 - **Private lab bootstrap:** The [three-node ARM sequence](docs/deployment-guide.md#phase-3-split-region-localbox-host-and-nested-infrastructure) was demonstrated with the deployment vault private and no cloud witness. It is not the standard portal flow or a production support claim.
 - **CPU-only nested inference:** The documented ONNX profile is for placement, authentication, model caching and functional checks. A physical GPU configuration requires supported hardware, drivers and separately validated assignment or passthrough. No nested GPU performance is claimed.
 - **No RDMA or physical switching simulation:** The lab does not qualify RDMA, the top-of-rack (ToR) switch pair, storage fabric behaviour, rack failover or OEM supportability.
-- **Not a full edge application deployment:** Azure IoT Operations, Connected Registry instances, the local data store, the broker-to-twin publisher and model CRs are separate operator-owned steps. Private access restricts the route, not the data included in an authorised request.
+- **Not a full edge application deployment:** The [lab record](docs/evidence/governed-localbox-validation.md) marks Azure IoT Operations and warmed-cache isolation (`LAB-07`) and Managed Prometheus via the Azure Monitor workspace (`LAB-08`) as `Not run`. The connected cold-cache inference check passed using a direct private ACR mirror. Connected Registry was not deployed. Private access restricts the route, not the data included in an authorised request.
 - **Offline validation is not operational evidence:** Compile-time assertions and simulated script checks do not establish endpoint reachability, Arc reconciliation or a site readiness result. Use the [pre-hardware fidelity matrix](docs/fidelity-and-sizing.md#pre-hardware-fidelity-matrix) to decide which gates to run.
 
 [Licence](LICENSE) · [Upstream attribution](NOTICE.md)
