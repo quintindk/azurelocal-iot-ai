@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "purpose": "deployment-vault",
+      "privateEndpointName": "pe-localbox-deployment-vault",
+      "groupId": "vault",
+      "key": "deploymentVault",
+      "dnsKey": "keyVault"
+    },
+    {
+      "purpose": "diagnostic-blob",
+      "privateEndpointName": "pe-localbox-diagnostic-blob",
+      "groupId": "blob",
+      "key": "diagnosticBlob",
+      "dnsKey": "blob"
+    }
+  ]
+}

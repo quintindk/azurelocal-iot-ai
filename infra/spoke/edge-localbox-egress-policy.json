@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "description": "Port-scoped LocalBox host NSG rules. Destination and threat-intelligence policy belongs to the shared Standard firewall.",
+  "hostNsgRules": [
+    {
+      "name": "Allow-LocalBox-Platform-Web",
+      "properties": {
+        "priority": 200,
+        "direction": "Outbound",
+        "access": "Allow",
+        "protocol": "Tcp",
+        "sourcePortRange": "*",
+        "destinationAddressPrefix": "Internet",
+        "destinationPortRanges": [
+          "80",
+          "443",
+          "8084"
+        ],
+        "description": "Port allowances through the shared Standard Azure Firewall. No direct Internet route."
+      }
+    },
+    {
+      "name": "Allow-LocalBox-Platform-NTP",
+      "properties": {
+        "priority": 210,
+        "direction": "Outbound",
+        "access": "Allow",
+        "protocol": "Udp",
+        "sourcePortRange": "*",
+        "destinationAddressPrefix": "Internet",
+        "destinationPortRange": "123",
+        "description": "NTP through the shared Standard Azure Firewall. No direct Internet route."
+      }
+    }
+  ]
+}

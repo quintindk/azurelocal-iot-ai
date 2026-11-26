@@ -1,0 +1,28 @@
+# Local tooling and build artefacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.azure/
+.env
+.env.*
+*.log
+*.arm.json
+*.bicep.json
+/infra/**/*.json
+!/infra/**/*-policy.json
+!/infra/**/edge-localbox-platform-network.json
+!/infra/**/insights-transforms.json
+*.bicepparam
+!*.example.bicepparam
+
+# Live artefacts, all of which belong outside this repository
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.kubeconfig
+kubeconfig
+inventory/
+receipts/

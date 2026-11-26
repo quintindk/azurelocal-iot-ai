@@ -1,0 +1,5 @@
+{
+  "Perf": "source | where ObjectName == \"K8SNode\"",
+  "InsightsMetrics": "source | extend dims = parse_json(Tags) | where (Namespace in (\"container.azm.ms/cpu\", \"container.azm.ms/memory\", \"container.azm.ms/disk\", \"container.azm.ms/diskio\") and isempty(tostring(dims.k8sNamespace)) and isempty(tostring(dims.pvcNamespace))) or (Namespace in (\"container.azm.ms/kubestate\", \"container.azm.ms/pv\") and iif(isnotempty(tostring(dims.k8sNamespace)), tostring(dims.k8sNamespace), tostring(dims.pvcNamespace)) in ({{namespaces}}) and (isempty(tostring(dims.k8sNamespace)) or isempty(tostring(dims.pvcNamespace)) or tostring(dims.k8sNamespace) == tostring(dims.pvcNamespace))) | project-away dims",
+  "KubePVInventory": "source | where PVCNamespace in ({{namespaces}})"
+}
