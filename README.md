@@ -1,18 +1,20 @@
 # Firewall-governed Azure LocalBox for edge IoT and AI
 
+**Author:** Quintin De Kok
+
 Validate the deployment and operating controls for Azure Local before the OEM hardware arrives. The starting point is a governed Azure landing zone, not a subscription where the workload team can create public IPs, change DNS or bypass the platform firewall.
 
 Upstream Jumpstart LocalBox makes nested Azure Local approachable, but its greenfield, single-resource-group sandbox does not exercise a separately owned spoke, private management or a restricted outbound route. A single-VM K3s demo can demonstrate an MQTT or inference application, but not the Azure Local Resource Bridge and AKS Arc provisioning or placement contracts. The [Azure Local baseline](https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-baseline) starts with physical infrastructure and network switches. This reference fills the gap between those starting points. It does not replace any of them.
 
 ## Architecture at a glance
 
-![Governed landing zone, private edge spoke and split-region Azure Local registration](docs/diagrams/governed-localbox-topology.png)
+![Governed landing zone, private edge spoke, compute-region IoT Hub, deferred site options and split-region Azure Local registration](docs/diagrams/governed-localbox-topology.png)
 
-The platform owns Virtual WAN, Azure Firewall, private DNS and private-only Premium Bastion. The workload deploys its outer Hyper-V host into the existing `snet-localbox-host` subnet, without a public IP or a second Bastion. Azure VM placement and Azure Local registration use separate regions and resource groups. [Topology and numbered flows](docs/diagrams/governed-localbox-topology.md).
+The platform owns Virtual WAN, Azure Firewall, private DNS and private-only Premium Bastion. The workload deploys its outer Hyper-V host into the existing `snet-localbox-host` subnet, without a public IP or a second Bastion. Azure VM placement and Azure Local registration use separate regions and resource groups. The dashed panel groups optional site services omitted from the recorded lab run. [Topology and numbered flows](docs/diagrams/governed-localbox-topology.md).
 
-![Local edge acquisition, persistence and inference with scoped cloud health and twin synchronisation](docs/diagrams/edge-iot-ai-dataflow.png)
+![Lab-verified edge persistence, inference, private ACR pull, health ingestion and twin sync paths with deferred local MQTT and Managed Prometheus shown in dashed grey](docs/diagrams/edge-iot-ai-dataflow.png)
 
-Raw OT telemetry, prompts and inference payloads remain local in the reference design. Allowlisted health and device twin metadata use separate private paths to Azure. The diagram shows the intended data plane, including components that the Bicep does not install. [Data plane and numbered flows](docs/diagrams/edge-iot-ai-dataflow.md).
+Raw OT telemetry, prompts and inference payloads remain local in the reference design. Solid blue connectors show paths verified in the nested lab run (`LAB-02` to `LAB-06`, `LAB-08` health and canary checks, and `LAB-09`), while dashed grey marks deferred site components not deployed in the lab run. Allowlisted health and device twin metadata use separate private paths to Azure. [Data plane and numbered flows](docs/diagrams/edge-iot-ai-dataflow.md).
 
 ## Repository layout
 

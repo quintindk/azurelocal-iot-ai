@@ -1,107 +1,125 @@
 <mxfile host="Electron" compressed="false">
   <diagram id="governed-localbox-topology" name="Architecture">
-    <mxGraphModel dx="1724" dy="1026" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1710" pageHeight="1000" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="1724" dy="1026" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="1000" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="compute" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=none;strokeColor=#a5a5a5;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;dashed=1;dashPattern=8 8;" value="Compute region" vertex="1">
+        <mxCell id="compute" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=none;strokeColor=#a5a5a5;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;dashed=1;dashPattern=8 8;" value="Compute region" vertex="1">
           <mxGeometry height="957" width="1295" x="113" y="21" as="geometry" />
         </mxCell>
-        <mxCell id="hub" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#f5f5f5;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;" value="Platform Connectivity &amp; Management Hub" vertex="1">
+        <mxCell id="hub" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#f5f5f5;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;" value="Platform Connectivity &amp; Management Hub" vertex="1">
           <mxGeometry height="375" width="1245" x="138" y="65" as="geometry" />
         </mxCell>
-        <mxCell id="secured" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;" value="Secured hub" vertex="1">
-          <mxGeometry height="232" width="370" x="283" y="94" as="geometry" />
+        <mxCell id="secured" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;" value="Secured hub" vertex="1">
+          <mxGeometry height="224" width="370" x="283" y="102" as="geometry" />
         </mxCell>
-        <mxCell id="wan" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Virtual_WANs.svg;" value="Virtual WAN" vertex="1">
+        <mxCell id="wan" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Virtual_WANs.svg;" value="Virtual WAN" vertex="1">
           <mxGeometry height="47.42089412" width="48" x="176" y="216.28955294" as="geometry" />
         </mxCell>
-        <mxCell id="vpn" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Virtual_Network_Gateways.svg;" value="P2S VPN gateway" vertex="1">
-          <mxGeometry height="48" width="36.0590347" x="343.97048265" y="134" as="geometry" />
+        <mxCell id="vpn" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Virtual_Network_Gateways.svg;" value="P2S VPN gateway" vertex="1">
+          <mxGeometry height="48" width="36.0590347" x="343.97048265" y="136" as="geometry" />
         </mxCell>
-        <mxCell id="firewall" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Firewalls.svg;" value="Azure Firewall" vertex="1">
-          <mxGeometry height="40.59306667" width="48" x="338" y="237.11346666999998" as="geometry" />
+        <mxCell id="firewall" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Firewalls.svg;" value="Azure Firewall" vertex="1">
+          <mxGeometry height="40.59306667" width="48" x="338" y="240" as="geometry" />
         </mxCell>
-        <mxCell id="bastion" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Bastions.svg;" value="Private-only Azure Bastion" vertex="1">
+        <mxCell id="bastion" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Bastions.svg;" value="Private-only Azure Bastion" vertex="1">
           <mxGeometry height="48" width="41.30022333" x="693.34988834" y="341" as="geometry" />
         </mxCell>
-        <mxCell id="resolver" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/DNS_Private_Resolver.svg;" value="Private DNS Resolver" vertex="1">
+        <mxCell id="resolver" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/DNS_Private_Resolver.svg;" value="Private DNS Resolver" vertex="1">
           <mxGeometry height="42.23768483" width="48" x="789" y="112.88115758" as="geometry" />
         </mxCell>
-        <mxCell id="dns" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/DNS_Zones.svg;" value="Private DNS zones" vertex="1">
-          <mxGeometry height="48" width="47.98896974" x="948.9955151300001" y="110" as="geometry" />
+        <mxCell id="dns" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/DNS_Zones.svg;" value="Private DNS zones" vertex="1">
+          <mxGeometry height="48" width="47.98896974" x="964" y="110" as="geometry" />
         </mxCell>
-        <mxCell id="monitor" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/management_governance/Monitor.svg;" value="Azure Monitor AMPLS" vertex="1">
-          <mxGeometry height="47.83058824" width="48" x="949" y="206.00470588" as="geometry" />
+        <mxCell id="monitor" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/management_governance/Monitor.svg;" value="Azure Monitor AMPLS" vertex="1">
+          <mxGeometry height="47.83058824" width="48" x="964" y="206.00470588" as="geometry" />
         </mxCell>
-        <mxCell id="logs" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;" value="Log Analytics" vertex="1">
-          <mxGeometry height="47.99801195" width="48" x="1228" y="106.00099402" as="geometry" />
+        <mxCell id="logs" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;" value="Log Analytics" vertex="1">
+          <mxGeometry height="47.99801195" width="48" x="1254" y="106.00099402" as="geometry" />
         </mxCell>
-        <mxCell id="acr" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/containers/Container_Registries.svg;" value="Private Container Registry" vertex="1">
-          <mxGeometry height="43.02070039" width="48" x="1134" y="210.80964981" as="geometry" />
+        <mxCell id="acr" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/containers/Container_Registries.svg;" value="Private Container Registry" vertex="1">
+          <mxGeometry height="43.02070039" width="48" x="1200" y="210.80964981" as="geometry" />
         </mxCell>
-        <mxCell id="spoke" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#f5f5f5;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;" value="Vended Edge Spoke VNet" vertex="1">
-          <mxGeometry height="459" width="1245" x="138" y="491" as="geometry" />
+        <mxCell id="spoke" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#f5f5f5;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;" value="Vended Edge Spoke VNet" vertex="1">
+          <mxGeometry height="459" width="1080" x="138" y="491" as="geometry" />
         </mxCell>
-        <mxCell id="host-net" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;" value="snet-localbox-host" vertex="1">
+        <mxCell id="host-net" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;" value="snet-localbox-host" vertex="1">
           <mxGeometry height="369" width="660" x="163" y="541" as="geometry" />
         </mxCell>
-        <mxCell id="host" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#f5f5f5;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;" value="Nested Azure LocalBox host" vertex="1">
+        <mxCell id="host" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#f5f5f5;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;" value="Nested Azure LocalBox host" vertex="1">
           <mxGeometry height="297" width="609" x="188" y="586" as="geometry" />
         </mxCell>
-        <mxCell id="nodes" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/hybrid_multicloud/Azure_Local.svg;" value="Nested Azure Local nodes" vertex="1">
+        <mxCell id="nodes" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/hybrid_multicloud/Azure_Local.svg;" value="Nested Azure Local nodes" vertex="1">
           <mxGeometry height="47.51351351" width="48" x="299" y="627.24324324" as="geometry" />
         </mxCell>
-        <mxCell id="aks" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/other/Arc_Kubernetes.svg;" value="AKS enabled by Azure Arc" vertex="1">
+        <mxCell id="aks" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/other/Arc_Kubernetes.svg;" value="AKS enabled by Azure Arc" vertex="1">
           <mxGeometry height="48" width="47.86933333" x="454.06533333" y="627" as="geometry" />
         </mxCell>
-        <mxCell id="smb" parent="1" style="rounded=0;html=0;fillColor=#ffffff;strokeColor=#a5a5a5;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="SMB 3.1.1&#xa;file share" vertex="1">
-          <mxGeometry height="55.58" width="71.5" x="287.25" y="733.2099999999999" as="geometry" />
+        <mxCell id="smb" parent="1" style="rounded=0;html=0;fillColor=#ffffff;strokeColor=#a5a5a5;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;" value="SMB 3.1.1&#xa;file share" vertex="1">
+          <mxGeometry height="55.58" width="71.5" x="287.25" y="733.21" as="geometry" />
         </mxCell>
-        <mxCell id="connected" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/containers/Container_Registries.svg;" value="Connected Registry" vertex="1">
-          <mxGeometry height="43.02070039" width="48" x="648" y="739.48964981" as="geometry" />
+        <mxCell id="uS2xNKfdAxY9gFe3Hw4b-1" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/ai_machine_learning/Foundry_Local.svg;" value="Foundry Local" vertex="1">
+          <mxGeometry height="48" width="46.87607082" x="454.56" y="737" as="geometry" />
         </mxCell>
-        <mxCell id="pe-net" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;" value="snet-private-endpoints" vertex="1">
-          <mxGeometry height="369" width="473" x="895" y="541" as="geometry" />
+        <mxCell id="pe-net" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;" value="snet-private-endpoints" vertex="1">
+          <mxGeometry height="369" width="298" x="895" y="541" as="geometry" />
         </mxCell>
-        <mxCell id="pe-iot" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="IoT Hub&#xa;private endpoint" vertex="1">
+        <mxCell id="pe-iot" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="IoT Hub&#xa;private endpoint" vertex="1">
           <mxGeometry height="44.19844383" width="48" x="946.01" y="810.90077809" as="geometry" />
         </mxCell>
-        <mxCell id="pe-vault" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="Key Vault&#xa;private endpoint" vertex="1">
+        <mxCell id="pe-vault" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="Key Vault&#xa;private endpoint" vertex="1">
           <mxGeometry height="44.19844383" width="48" x="946.01" y="703.40077809" as="geometry" />
         </mxCell>
-        <mxCell id="pe-localbox-vault" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="LocalBox vault&#xa;private endpoint" vertex="1">
+        <mxCell id="pe-localbox-vault" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="LocalBox vault&#xa;private endpoint" vertex="1">
           <mxGeometry height="44.19844383" width="48" x="946.01" y="601.80077809" as="geometry" />
         </mxCell>
-        <mxCell id="pe-localbox-blob" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="LocalBox blob&#xa;private endpoints" vertex="1">
-          <mxGeometry height="44.19844383" width="48" x="1063" y="601.80077809" as="geometry" />
+        <mxCell id="pe-localbox-blob" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="LocalBox blob&#xa;private endpoints" vertex="1">
+          <mxGeometry height="44.19844383" width="48" x="1080" y="601.80077809" as="geometry" />
         </mxCell>
-        <mxCell id="operator" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/identity/Users.svg;" value="Operator" vertex="1">
-          <mxGeometry height="48" width="43.61653333" x="43.00173333000001" y="134" as="geometry" />
+        <mxCell id="iothub" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/iot/IoT_Hub.svg;" value="Azure IoT Hub" vertex="1">
+          <mxGeometry height="47.80304807" width="48" x="1292" y="809.09847597" as="geometry" />
         </mxCell>
-        <mxCell id="iothub" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/iot/IoT_Hub.svg;" value="Azure IoT Hub" vertex="1">
-          <mxGeometry height="47.80304807" width="48" x="1529" y="477.09847597" as="geometry" />
+        <mxCell id="operator" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/identity/Users.svg;" value="Operator" vertex="1">
+          <mxGeometry height="48" width="43.61653333" x="43.00173333" y="136" as="geometry" />
         </mxCell>
-        <mxCell id="control" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=none;strokeColor=#a5a5a5;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;dashed=1;dashPattern=8 8;" value="Supported control-plane region" vertex="1">
-          <mxGeometry height="392" width="230" x="1438" y="586" as="geometry" />
+        <mxCell id="deferred-panel" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#f5f5f5;strokeColor=#7f7f7f;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;dashed=1;dashPattern=8 8;" value="Deferred / optional site services" vertex="1">
+          <mxGeometry height="375" width="320" x="1438" y="65" as="geometry" />
         </mxCell>
-        <mxCell id="local-instance" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/hybrid_multicloud/Azure_Local.svg;" value="Azure Local instance" vertex="1">
-          <mxGeometry height="47.51351351" width="48" x="1527.85" y="646.00324324" as="geometry" />
+        <mxCell id="deferred-note" parent="1" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontFamily=Segoe UI;fontColor=#505050;" value="Not deployed in lab run" vertex="1">
+          <mxGeometry height="22" width="160" x="1447" y="92" as="geometry" />
         </mxCell>
-        <mxCell id="bridge" parent="1" style="rounded=0;html=0;fillColor=#ffffff;strokeColor=#a5a5a5;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;spacingLeft=2;spacingRight=2;" value="Resource Bridge&#xa;registration" vertex="1">
-          <mxGeometry height="55.58" width="90.85" x="1506.42" y="737.44" as="geometry" />
+        <mxCell id="aio-deferred" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/iot/Azure_IoT_Operations.svg;" value="Azure IoT Operations&#xa;LAB-07 not run" vertex="1">
+          <mxGeometry height="46.2368" width="48" x="1496" y="142" as="geometry" />
         </mxCell>
-        <mxCell id="servers" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/management_governance/Arc_Machines.svg;" value="Arc Connected Servers" vertex="1">
-          <mxGeometry height="48" width="45.70996945" x="1530.14501527" y="835" as="geometry" />
+        <mxCell id="connected" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/containers/Container_Registries.svg;" value="Connected Registry&#xa;Not deployed" vertex="1">
+          <mxGeometry height="43.02070039" width="48" x="1648" y="144" as="geometry" />
         </mxCell>
-        <mxCell id="platform-pe-net" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI Semibold,Selawik Semibold,Selawik,sans-serif;fontColor=#232323;" value="Platform private endpoint subnet" vertex="1">
-          <mxGeometry height="126" width="381" x="906" y="302" as="geometry" />
+        <mxCell id="prom-deferred" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/other/Prometheus.svg;" value="Local Prometheus&#xa;LAB-08 not run" vertex="1">
+          <mxGeometry height="48" width="48" x="1496" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="pe-monitor" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="AMPLS&#xa;private endpoint" vertex="1">
-          <mxGeometry height="44.19844383" width="48" x="949" y="336.90077809" as="geometry" />
+        <mxCell id="amw-deferred" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/management_governance/Monitor.svg;" value="Azure Monitor workspace&#xa;LAB-08 not run" vertex="1">
+          <mxGeometry height="47.83058824" width="48" x="1648" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="pe-acr" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="ACR&#xa;private endpoint" vertex="1">
-          <mxGeometry height="44.19844383" width="48" x="1134" y="336.90077809" as="geometry" />
+        <mxCell id="control" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=none;strokeColor=#a5a5a5;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;dashed=1;dashPattern=8 8;" value="Supported control-plane region" vertex="1">
+          <mxGeometry height="487" width="320" x="1438" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="local-instance" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/hybrid_multicloud/Azure_Local.svg;" value="Azure Local instance" vertex="1">
+          <mxGeometry height="47.51351351" width="48" x="1574" y="566" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge" parent="1" style="rounded=0;html=0;fillColor=#ffffff;strokeColor=#a5a5a5;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;spacingLeft=2;spacingRight=2;" value="Resource Bridge&#xa;registration" vertex="1">
+          <mxGeometry height="55.58" width="90.85" x="1552.58" y="686" as="geometry" />
+        </mxCell>
+        <mxCell id="servers" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/management_governance/Arc_Machines.svg;" value="Arc Connected Servers" vertex="1">
+          <mxGeometry height="48" width="45.70996945" x="1575.15" y="812" as="geometry" />
+        </mxCell>
+        <mxCell id="platform-pe-net" parent="1" style="rounded=0;html=0;align=left;verticalAlign=top;spacingLeft=9;spacingTop=5;fillColor=#ffffff;strokeColor=#c8c8c8;fontSize=14;fontFamily=Segoe UI;fontStyle=1;fontColor=#232323;" value="Platform endpoint subnet" vertex="1">
+          <mxGeometry height="120" width="452" x="906" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="pe-monitor" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="AMPLS&#xa;private endpoint" vertex="1">
+          <mxGeometry height="44.19844383" width="48" x="964" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="pe-acr" parent="1" style="shape=image;html=0;aspect=fixed;imageAspect=0;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=none;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;image=img/lib/azure2/networking/Private_Endpoint.svg;" value="ACR&#xa;private endpoint" vertex="1">
+          <mxGeometry height="44.19844383" width="48" x="1200" y="342" as="geometry" />
         </mxCell>
         <mxCell id="operator-vpn" edge="1" parent="1" source="operator" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="vpn">
           <mxGeometry relative="1" as="geometry" />
@@ -109,133 +127,141 @@
         <mxCell id="vpn-bastion" edge="1" parent="1" source="vpn" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;" target="bastion">
           <mxGeometry relative="1" x="-0.0017" as="geometry" />
         </mxCell>
-        <mxCell id="bastion-host" edge="1" parent="1" source="bastion" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;" target="host">
-          <mxGeometry relative="1" x="-0.5626" as="geometry" />
-        </mxCell>
-        <mxCell id="wan-secure" edge="1" parent="1" source="wan" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=none;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.794;entryPerimeter=0;dashed=1;dashPattern=5 5;edgeStyle=orthogonalEdgeStyle;" target="secured">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="spoke-attachment" edge="1" parent="1" source="spoke" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=none;endFill=1;exitX=0.184739;exitY=0;exitPerimeter=0;entryX=0.22973;entryY=1;entryPerimeter=0;dashed=1;dashPattern=8 8;" target="secured">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="resolver-zones" edge="1" parent="1" source="resolver" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;exitX=0.971;exitY=0.309;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 5;edgeStyle=orthogonalEdgeStyle;exitDx=0;exitDy=0;" target="dns">
-          <mxGeometry relative="1" x="0.0607" as="geometry" />
-        </mxCell>
-        <mxCell id="private-resolution" edge="1" parent="1" source="resolver" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;dashed=1;dashPattern=5 5;edgeStyle=orthogonalEdgeStyle;" target="pe-net">
-          <mxGeometry relative="1" x="-0.2068" as="geometry">
+        <mxCell id="bastion-host" edge="1" parent="1" source="bastion" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.715;entryY=0;entryPerimeter=0;" target="host">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="813" y="386" />
-              <mxPoint x="858" y="386" />
-              <mxPoint x="858" y="706" />
+              <mxPoint x="623" y="365" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="firewall-egress" edge="1" parent="1" source="nodes" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="firewall">
-          <mxGeometry relative="1" x="0.0253" as="geometry">
+        <mxCell id="wan-secure" edge="1" parent="1" source="wan" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=none;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.616;entryPerimeter=0;dashed=1;dashPattern=5 5;edgeStyle=orthogonalEdgeStyle;" target="secured">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke-attachment" edge="1" parent="1" source="spoke" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=none;endFill=1;exitX=0.212963;exitY=0;exitPerimeter=0;entryX=0.22973;entryY=1;entryPerimeter=0;dashed=1;dashPattern=8 8;" target="secured">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="resolver-zones" edge="1" parent="1" source="resolver" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;exitX=1;exitY=0.45;exitPerimeter=0;entryX=0;entryY=0.456;entryPerimeter=0;dashed=1;dashPattern=5 5;" target="dns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="private-resolution-platform" edge="1" parent="1" source="resolver" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;exitX=1;exitY=0.78;exitPerimeter=0;entryX=0;entryY=0.667;entryPerimeter=0;dashed=1;dashPattern=5 5;" target="platform-pe-net">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="882" y="145.8" />
+              <mxPoint x="882" y="386" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="private-resolution" edge="1" parent="1" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;entryX=0;entryY=0.447;entryPerimeter=0;dashed=1;dashPattern=5 5;" target="pe-net">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="882" y="386" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="882" y="706" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="firewall-egress" edge="1" parent="1" source="nodes" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.57;entryPerimeter=0;" target="firewall">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="428" y="651" />
-              <mxPoint x="428" y="243.4" />
+              <mxPoint x="428" y="263.1" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="registration" edge="1" parent="1" source="host" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;entryPerimeter=0;dashed=1;dashPattern=5 5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" target="servers">
-          <mxGeometry relative="1" x="0.0938" as="geometry">
+        <mxCell id="registration" edge="1" parent="1" source="host" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0;entryY=0.9014;entryPerimeter=0;dashed=1;dashPattern=5 5;" target="control">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="492.5" y="930" />
-              <mxPoint x="1420" y="930" />
-              <mxPoint x="1420" y="859" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="logs-service" edge="1" parent="1" source="monitor" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="logs">
-          <mxGeometry relative="1" x="-0.028" as="geometry">
-            <Array as="points">
-              <mxPoint x="973" y="196" />
-              <mxPoint x="1098" y="196" />
-              <mxPoint x="1098" y="144" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="twin" edge="1" parent="1" source="aks" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.78;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;startArrow=block;startFill=1;edgeStyle=orthogonalEdgeStyle;" target="pe-iot">
+        <mxCell id="logs-service" edge="1" parent="1" source="monitor" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="logs">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="578" y="664.4" />
-              <mxPoint x="578" y="832.1" />
+              <mxPoint x="988" y="192" />
+              <mxPoint x="1116" y="192" />
+              <mxPoint x="1116" y="130" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="twin-service" edge="1" parent="1" source="pe-iot" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;startArrow=block;startFill=1;edgeStyle=orthogonalEdgeStyle;" target="iothub">
+        <mxCell id="twin" edge="1" parent="1" source="aks" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.82;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;startArrow=block;startFill=1;" target="pe-iot">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1420" y="833" />
-              <mxPoint x="1420" y="501" />
+              <mxPoint x="578" y="666.36" />
+              <mxPoint x="578" y="833" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="private-resolution-platform" edge="1" parent="1" source="resolver" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#232323;endArrow=block;endFill=1;entryX=0;entryY=0.6984;entryPerimeter=0;dashed=1;dashPattern=5 5;edgeStyle=orthogonalEdgeStyle;" target="platform-pe-net">
-          <mxGeometry relative="1" x="0.04" as="geometry">
+        <mxCell id="twin-service" edge="1" parent="1" source="pe-iot" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;startArrow=block;startFill=1;" target="iothub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pull" edge="1" parent="1" source="aks" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.55;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="pe-acr">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="878" y="134" />
-              <mxPoint x="878" y="390" />
+              <mxPoint x="622" y="653.4" />
+              <mxPoint x="622" y="756" />
+              <mxPoint x="848" y="756" />
+              <mxPoint x="848" y="474" />
+              <mxPoint x="1326" y="474" />
+              <mxPoint x="1326" y="364.1" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="pull" edge="1" parent="1" source="connected" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="pe-acr">
-          <mxGeometry relative="1" x="0.0025" as="geometry">
+        <mxCell id="pull-service" edge="1" parent="1" source="pe-acr" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="acr">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="848" y="761" />
-              <mxPoint x="848" y="476" />
-              <mxPoint x="1158" y="476" />
+              <mxPoint x="1224" y="288" />
+              <mxPoint x="1326" y="288" />
+              <mxPoint x="1326" y="232.3" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="pull-service" edge="1" parent="1" source="pe-acr" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="acr">
-          <mxGeometry relative="1" x="0.0053" as="geometry" />
-        </mxCell>
-        <mxCell id="health" edge="1" parent="1" source="aks" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="pe-monitor">
-          <mxGeometry relative="1" x="-0.0013" as="geometry">
+        <mxCell id="health" edge="1" parent="1" source="aks" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.28;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="pe-monitor">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="838" y="651" />
-              <mxPoint x="838" y="466" />
-              <mxPoint x="973" y="466" />
+              <mxPoint x="834" y="640.44" />
+              <mxPoint x="834" y="460" />
+              <mxPoint x="930" y="460" />
+              <mxPoint x="930" y="364.1" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="health-service" edge="1" parent="1" source="pe-monitor" style="rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;edgeStyle=orthogonalEdgeStyle;" target="monitor">
-          <mxGeometry relative="1" x="0.0089" as="geometry" />
+        <mxCell id="health-service" edge="1" parent="1" source="pe-monitor" style="noEdgeStyle=1;rounded=0;html=0;strokeWidth=1.45;strokeColor=#0070c0;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="monitor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1116" y="364.1" />
+              <mxPoint x="1116" y="229.9" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="zero" parent="1" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="Zero public IPs" vertex="1">
-          <mxGeometry height="22" width="110" x="1258" y="503" as="geometry" />
+        <mxCell id="zero" parent="1" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;" value="Zero public IPs" vertex="1">
+          <mxGeometry height="22" width="110" x="1096" y="503" as="geometry" />
         </mxCell>
-        <mxCell id="tunnel-label" parent="1" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="Forced tunnel" vertex="1">
-          <mxGeometry height="22" width="108" x="441" y="444" as="geometry" />
+        <mxCell id="tunnel-label" parent="1" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;" value="Forced tunnel" vertex="1">
+          <mxGeometry height="22" width="108" x="444" y="457" as="geometry" />
         </mxCell>
-        <mxCell id="step-1" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="1" vertex="1">
-          <mxGeometry height="20" width="20" x="158" y="148" as="geometry" />
+        <mxCell id="direct-pull-label" parent="1" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontFamily=Segoe UI;fontColor=#232323;" value="Direct private ACR pull" vertex="1">
+          <mxGeometry height="22" width="142" x="636" y="718" as="geometry" />
         </mxCell>
-        <mxCell id="step-3" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="3" vertex="1">
+        <mxCell id="step-1" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI;fontColor=#232323;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="158" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="step-2" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI;fontColor=#232323;" value="2" vertex="1">
+          <mxGeometry height="20" width="20" x="872" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="step-3" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI;fontColor=#232323;" value="3" vertex="1">
           <mxGeometry height="20" width="20" x="418" y="458" as="geometry" />
         </mxCell>
-        <mxCell id="step-4" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="4" vertex="1">
-          <mxGeometry height="20" width="20" x="1048" y="918" as="geometry" />
+        <mxCell id="step-4" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI;fontColor=#232323;" value="4" vertex="1">
+          <mxGeometry height="20" width="20" x="1048" y="920" as="geometry" />
         </mxCell>
-        <mxCell id="step-5" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="5" vertex="1">
-          <mxGeometry height="20" width="20" x="753" y="751" as="geometry" />
+        <mxCell id="step-5" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI;fontColor=#232323;" value="5" vertex="1">
+          <mxGeometry height="20" width="20" x="726" y="746" as="geometry" />
         </mxCell>
-        <mxCell id="step-6" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="6" vertex="1">
-          <mxGeometry height="20" width="20" x="704" y="641" as="geometry" />
+        <mxCell id="step-6" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI;fontColor=#232323;" value="6" vertex="1">
+          <mxGeometry height="20" width="20" x="704" y="630" as="geometry" />
         </mxCell>
-        <mxCell id="step-7" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="7" vertex="1">
+        <mxCell id="step-7" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI;fontColor=#232323;" value="7" vertex="1">
           <mxGeometry height="20" width="20" x="726" y="823" as="geometry" />
-        </mxCell>
-        <mxCell id="registry-route-label" parent="1" style="text;html=0;align=left;verticalAlign=top;fontSize=12;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="Virtual WAN private route" vertex="1">
-          <mxGeometry height="22" width="175" x="895" y="479" as="geometry" />
-        </mxCell>
-        <mxCell id="step-2" parent="1" style="ellipse;html=0;fillColor=#ffffff;strokeColor=#232323;fontSize=11;fontFamily=Segoe UI,Selawik,sans-serif;fontColor=#232323;" value="2" vertex="1">
-          <mxGeometry height="20" width="20" x="850" y="380" as="geometry" />
-        </mxCell>
-        <mxCell id="uS2xNKfdAxY9gFe3Hw4b-1" parent="1" style="image;aspect=fixed;html=0;align=center;fontSize=12;image=img/lib/azure2/ai_machine_learning/Foundry_Local.svg;points=[[0.5,0,0],[0.5,1,0],[0,0.5,0],[1,0.5,0],[0.78,0.058,0],[1,0.992,0],[0.003,0.615,0],[0.005,0.008,0]];labelPerimeter=1;labelBackgroundColor=none;textShadow=1;" value="Foundry Local" vertex="1">
-          <mxGeometry height="49.15" width="48" x="455" y="737.4399999999999" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

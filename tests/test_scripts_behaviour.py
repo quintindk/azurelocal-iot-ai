@@ -158,8 +158,9 @@ if ($ContentionProbe) {
 # The production mutex is exercised across separate local processes.
 $mutex = [Threading.Mutex]::new($false, 'Global\GovernedLocalBoxMocRepair')
 if (!$mutex.WaitOne(0)) { throw 'MOC repair lock is already in use' }
+$pwshBin = if ($env:EDGE_TEST_PWSH) { $env:EDGE_TEST_PWSH } else { (Get-Process -Id $PID).Path }
 try {
-    & (Get-Process -Id $PID).Path -NoProfile -NonInteractive -File $PSCommandPath -ContentionProbe
+    & $pwshBin -NoProfile -NonInteractive -File $PSCommandPath -ContentionProbe
     if ($LASTEXITCODE -ne 0) { throw 'Contended repair was not blocked' }
 } finally { $mutex.ReleaseMutex(); $mutex.Dispose() }
 
@@ -261,7 +262,8 @@ class ScriptsBehaviourTests(unittest.TestCase):
             harness = Path(tmp) / 'mock-health.ps1'
             harness.write_text(PS_HARNESS, encoding='utf-8')
             run = subprocess.run([PWSH, '-NoProfile', '-NonInteractive', '-File', str(harness), *args],
-                                 cwd=tmp, env={**os.environ, 'EDGE_TEST_HEALTH_SCRIPT': str(TOOLS / 'platform-health.ps1')},
+                                 cwd=tmp, env={**os.environ, 'EDGE_TEST_HEALTH_SCRIPT': str(TOOLS / 'platform-health.ps1'),
+                                               'EDGE_TEST_PWSH': PWSH},
                                  capture_output=True, text=True, timeout=40)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
